@@ -1,0 +1,285 @@
+{
+  "cases": [
+    {
+      "case": "format_required_present_optional_absent",
+      "detail": "sfAcceptedCredentials present, sfDomainID absent: create shape",
+      "pass": true
+    },
+    {
+      "case": "format_required_absent_rejected",
+      "detail": "sfAcceptedCredentials absent: construction rejects, no TER",
+      "pass": true
+    },
+    {
+      "case": "format_optional_present_ok",
+      "detail": "both fields present: modify shape",
+      "pass": true
+    },
+    {
+      "case": "gate_permissioneddomains_off_tem_disabled",
+      "detail": "featurePermissionedDomains off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_credentials_off_tem_disabled",
+      "detail": "featureCredentials off in checkExtraFeatures -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_both_off_macro_feature_first",
+      "detail": "both off: macro feature branch reported first",
+      "pass": true
+    },
+    {
+      "case": "gate_both_on_passes",
+      "detail": "both features on -> gate passes",
+      "pass": true
+    },
+    {
+      "case": "gate_off_precedes_flag_and_array",
+      "detail": "gate off masks invalid flag and empty array",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_pass",
+      "detail": "flags=0 passes base universal mask",
+      "pass": true
+    },
+    {
+      "case": "flags_fully_canonical_sig_pass",
+      "detail": "tfFullyCanonicalSig alone passes",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_with_batch_feature_pass",
+      "detail": "tfInnerBatchTxn with featureBatch on passes",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_low_bit_invalid",
+      "detail": "flags=1 -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_all_bits_invalid",
+      "detail": "flags=0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_empty_array",
+      "detail": "0 credentials -> temARRAY_EMPTY",
+      "pass": true
+    },
+    {
+      "case": "preflight_one_credential_ok",
+      "detail": "1 credential passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_ten_credentials_ok",
+      "detail": "10 credentials (max) passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_eleven_too_large",
+      "detail": "11 credentials -> temARRAY_TOO_LARGE",
+      "pass": true
+    },
+    {
+      "case": "preflight_size_precedes_invalid_issuer",
+      "detail": "11 entries including zero issuer: size branch first",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_issuer_invalid_account",
+      "detail": "zero issuer -> temINVALID_ACCOUNT_ID",
+      "pass": true
+    },
+    {
+      "case": "preflight_credential_type_empty_malformed",
+      "detail": "empty credential type -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_credential_type_64_ok",
+      "detail": "64-byte credential type (max) passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_credential_type_65_malformed",
+      "detail": "65-byte credential type -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_duplicate_pair_malformed",
+      "detail": "exact duplicate (issuer,type) -> temMALFORMED duplicate",
+      "pass": true
+    },
+    {
+      "case": "preflight_same_issuer_different_type_ok",
+      "detail": "same issuer, different types passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_same_type_different_issuer_ok",
+      "detail": "same type, different issuers passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_early_invalid_masks_later_duplicate",
+      "detail": "empty type at entry 1 reported before later duplicate",
+      "pass": true
+    },
+    {
+      "case": "preflight_duplicate_masks_later_invalid",
+      "detail": "duplicate at entry 2 reported before zero issuer at entry 3",
+      "pass": true
+    },
+    {
+      "case": "preflight_zero_domain_id_malformed",
+      "detail": "present zero sfDomainID -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_nonzero_domain_id_ok",
+      "detail": "present nonzero sfDomainID passes preflight",
+      "pass": true
+    },
+    {
+      "case": "preflight_array_error_precedes_zero_domain",
+      "detail": "empty array reported before zero DomainID check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_account_missing_tef_internal",
+      "detail": "submitter account absent -> tefINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "preclaim_account_missing_precedes_no_issuer",
+      "detail": "account check before issuer-existence loop",
+      "pass": true
+    },
+    {
+      "case": "preclaim_first_issuer_missing_no_issuer",
+      "detail": "first issuer account absent -> tecNO_ISSUER",
+      "pass": true
+    },
+    {
+      "case": "preclaim_second_issuer_missing_no_issuer",
+      "detail": "second issuer absent -> tecNO_ISSUER naming that entry",
+      "pass": true
+    },
+    {
+      "case": "preclaim_all_issuers_exist_create_ok",
+      "detail": "create shape, all issuers exist -> tesSUCCESS, no domain read",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_missing_no_entry",
+      "detail": "modify shape, domain absent -> tecNO_ENTRY",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_owner_mismatch_no_permission",
+      "detail": "domain owner != submitter -> tecNO_PERMISSION",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_issuer_precedes_domain_missing",
+      "detail": "issuer loop runs before domain existence check",
+      "pass": true
+    },
+    {
+      "case": "preclaim_domain_missing_precedes_owner_check",
+      "detail": "missing domain branch before owner comparison",
+      "pass": true
+    },
+    {
+      "case": "preclaim_modify_owner_match_ok",
+      "detail": "modify shape, owner matches -> tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_missing_tef_internal",
+      "detail": "owner entry absent at apply -> tefINTERNAL, no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_create_success_effects",
+      "detail": "create success effect sequence",
+      "pass": true
+    },
+    {
+      "case": "apply_create_sorted_order",
+      "detail": "credentials stored sorted by (issuer,type), not input order",
+      "pass": true
+    },
+    {
+      "case": "apply_create_reserve_exact_ok",
+      "detail": "balance == reserve(ownerCount+1) passes (strict < check)",
+      "pass": true
+    },
+    {
+      "case": "apply_create_reserve_one_below_insufficient",
+      "detail": "balance one below reserve -> tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "case": "apply_create_dir_full",
+      "detail": "dirInsert failure -> tecDIR_FULL, no insert/owner-count effect",
+      "pass": true
+    },
+    {
+      "case": "apply_create_owner_count_increment_one",
+      "detail": "owner count increments by exactly 1 on create",
+      "pass": true
+    },
+    {
+      "case": "apply_modify_success_no_reserve_check",
+      "detail": "modify succeeds with balance below create reserve; no reserve branch",
+      "pass": true
+    },
+    {
+      "case": "apply_modify_domain_missing_tef_internal",
+      "detail": "domain absent at apply modify -> tefINTERNAL",
+      "pass": true
+    },
+    {
+      "case": "apply_modify_sorted_no_owner_count_change",
+      "detail": "modify replaces with sorted array, update only, no owner-count",
+      "pass": true
+    },
+    {
+      "case": "flow_preclaim_failure_no_apply_effects",
+      "detail": "tecNO_ISSUER propagates, doApply never runs",
+      "pass": true
+    },
+    {
+      "case": "make_sorted_duplicate_returns_empty",
+      "detail": "makeSorted duplicate pair returns empty set (preflight bars it in flow)",
+      "pass": true
+    },
+    {
+      "case": "invariant_shape_sorted_unique_bounded",
+      "detail": "stored shape: sorted, unique, 1..10 entries",
+      "pass": true
+    },
+    {
+      "case": "flow_create_end_to_end",
+      "detail": "full modelled create flow -> tesSUCCESS with insert effect",
+      "pass": true
+    }
+  ],
+  "digest": "7586cef0330da9876f47460bcc8616e4fc7110168b4b1ca68027be9077cfe23d",
+  "note": "synthetic model; does not execute postfiatd",
+  "overall_pass": true,
+  "passed": 55,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 55
+}
